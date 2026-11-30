@@ -1,22 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kingswell Capital — The Sentinel Protocol</title>
-<style>body{background:#0b0b0f;color:#9aa0a6;font:16px/1.5 system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center}</style>
+<style>
+  html,body{margin:0;padding:0;background:#0a0a0f;color:#c9c9d4;font-family:Georgia,'Times New Roman',serif;height:100%;}
+  #boot{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:0 24px;box-sizing:border-box;}
+  #boot .ring{width:42px;height:42px;border:2px solid rgba(201,162,39,.25);border-top-color:#c9a227;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:22px;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #boot p{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a99;}
+  #boot .err{color:#d07a7a;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.6;display:none;max-width:520px;}
+</style>
 </head>
 <body>
-<p id="s">Loading the Sentinel Protocol&hellip;</p>
+<div id="boot">
+  <div class="ring"></div>
+  <p id="msg">Loading the Sentinel Protocol&hellip;</p>
+  <p class="err" id="err">The deck could not be loaded right now. Please refresh the page, or try again in a moment.</p>
+</div>
 <script>
-fetch('https://filebin.net/kingswell/index.html', {cache:'no-store'})
-  .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
-  .then(function(html){ document.open(); document.write(html); document.close(); })
-  .catch(function(e){
-    var el = document.getElementById('s');
-    if (el) el.textContent = 'Could not load the deck — please refresh the page.';
-    console.error(e);
-  });
+(async function(){
+  var N = 14;
+  function fail(){ document.getElementById('msg').style.display='none'; document.querySelector('.ring').style.display='none'; document.getElementById('err').style.display='block'; }
+  try{
+    var parts = await Promise.all(
+      Array.from({length:N}, function(_,i){
+        var n = (i<10?'0':'')+i;
+        return fetch('payload/p-'+n+'.txt', {cache:'no-store'}).then(function(r){
+          if(!r.ok) throw new Error('chunk '+n+' http '+r.status);
+          return r.text();
+        });
+      })
+    );
+    var b64 = parts.join('').replace(/\s+/g,'');
+    var bin = atob(b64);
+    var u8 = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+    var stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var html = await new Response(stream).text();
+    document.open();
+    document.write(html);
+    document.close();
+  }catch(e){ fail(); }
+})();
 </script>
 </body>
 </html>
