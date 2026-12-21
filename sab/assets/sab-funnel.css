@@ -131,6 +131,43 @@ a { color: var(--sab-blue); text-decoration: none; }
   object-fit: contain;
 }
 
+.authority-strip,
+.credential-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.authority-strip {
+  justify-content: center;
+  margin: 0 auto 22px;
+}
+
+.credential-row {
+  margin: 14px 0 4px;
+}
+
+.authority-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 31, 84, 0.13);
+  background: #FFFFFF;
+  color: var(--sab-navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.authority-badge.featured {
+  border-color: rgba(230, 48, 34, 0.28);
+  background: var(--sab-crimson-soft);
+  color: var(--sab-crimson-dark);
+}
+
 .pill-wrap {
   display: flex;
   justify-content: center;

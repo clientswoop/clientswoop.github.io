@@ -260,6 +260,31 @@ a { color: var(--sab-blue); text-decoration: none; }
   object-position: top center;
   border-radius: 14px;
 }
+.t-credentials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.t-credential {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 31, 84, 0.13);
+  background: var(--surface-soft);
+  color: var(--sab-navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.t-credential.featured {
+  border-color: rgba(230, 48, 34, 0.28);
+  background: rgba(230, 48, 34, 0.10);
+  color: var(--sab-crimson-dark);
+}
 
 /* Video Proof Cards (shared crisp pattern) */
 .video-card {
