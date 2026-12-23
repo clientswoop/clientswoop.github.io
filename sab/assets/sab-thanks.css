@@ -1,4 +1,4 @@
-/* Strategic Advisor Board — Thank-You Page Stylesheet
+/* Strategic Advisor Board , Thank-You Page Stylesheet
  * Thank-you page layout, typography rhythm & elevated cards
  */
 
@@ -141,32 +141,24 @@ a { color: var(--sab-blue); text-decoration: none; }
   color: var(--ink-body);
   line-height: 1.62;
 }
-.precall-video-box {
+.thanks-open-video {
+  margin: 8px 0 24px;
+}
+.thanks-open-video video,
+.precall-video {
+  display: block;
+  width: 100%;
+  max-width: 720px;
   margin: 22px auto 0;
-  max-width: 640px;
   aspect-ratio: 16 / 9;
   border-radius: 14px;
-  background: linear-gradient(135deg, #16143A 0%, #221F54 60%, #063E68 100%);
+  background: #0B0D18;
   border: 1px solid rgba(34, 31, 84, 0.18);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: #FFFFFF;
-  padding: 24px;
-  cursor: pointer;
+  object-fit: contain;
 }
-.precall-play {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--sab-crimson);
-  border: 3px solid #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+.thanks-open-video video {
+  margin-top: 0;
+  max-width: 100%;
 }
 .btn-primary {
   display: inline-flex;
